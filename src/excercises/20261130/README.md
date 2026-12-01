@@ -2,9 +2,7 @@
 
 ## The Problem
 
-**
-A hiking route is a list of `"N"`, `"S"`, `"E"`, and `"W"` steps. Whenever two adjacent steps go in opposite directions, they cancel each other out. Repeatedly cancel such pairs until none remain, then return the simplified route in order.
-**
+**A hiking route is a list of `"N"`, `"S"`, `"E"`, and `"W"` steps. Whenever two adjacent steps go in opposite directions, they cancel each other out. Repeatedly cancel such pairs until none remain, then return the simplified route in order.**
 
 Example:
 

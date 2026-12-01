@@ -12,7 +12,7 @@ function simplifyRoute(steps: Step[]): Step[] {
   while (i < steps.length) {
     const currentStep = steps[i];
     if (i === steps.length - 1) {
-      simplifiedSteps.push(steps[i]);
+      simplifiedSteps.push(currentStep);
       i += 1;
       continue;
     }
