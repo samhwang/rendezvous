@@ -1,35 +1,32 @@
 function comebackRound(input: number[][]): number {
-  let comebackRoundIndex = 0;
-  let currentWinner = -1;
-  let maxWins = 0;
-  let maxWinOccurences = 0;
+  if (input.length === 0) {
+    return -1;
+  }
 
-  const scoreMap = new Map<number, number>();
+  let comebackRoundIndex = -1;
+  let currentWinner = -1;
+
+  const scores = Array.from({ length: input[0].length }).map(() => 0);
   input.forEach((game, roundIndex) => {
-    const winnerScore = Math.max(...game);
-    const winnerIndex = game.findIndex((score) => score === winnerScore);
-    if (currentWinner !== winnerIndex) {
+    game.forEach((score, scoreIndex) => {
+      scores[scoreIndex] += score;
+    });
+
+    const highestScore = Math.max(...scores);
+    const numWinners = scores.reduce((accum, s) => (s === highestScore ? accum + 1 : accum), 0);
+    // Reset when there's a tie
+    if (numWinners > 1) {
+      currentWinner = -1;
+      comebackRoundIndex = -1;
+      return;
+    }
+
+    const winnerIndex = scores.findIndex((s) => s === highestScore);
+    if (winnerIndex !== currentWinner) {
       currentWinner = winnerIndex;
       comebackRoundIndex = roundIndex + 1;
     }
-
-    const winCount = scoreMap.get(winnerIndex) ?? 0;
-    scoreMap.set(winnerIndex, winCount + 1);
-
-    if (winCount + 1 > maxWins) {
-      maxWins = winCount + 1;
-      maxWinOccurences = 1;
-    } else if (winCount + 1 === maxWins) {
-      maxWins = winCount + 1;
-      maxWinOccurences += 1;
-    }
-
-    return scoreMap;
   });
-
-  if (maxWinOccurences > 1) {
-    return -1;
-  }
 
   return comebackRoundIndex;
 }
@@ -46,7 +43,7 @@ if (import.meta.vitest) {
           [4, 2, 2],
           [1, 3, 0],
         ],
-        -1,
+        2,
       ],
       [
         [
@@ -63,6 +60,7 @@ if (import.meta.vitest) {
         ],
         -1,
       ],
+      [[], -1],
     ])('Should solve the problem correctly', (input, output) => {
       expect(comebackRound(input)).toEqual(output);
     });
