@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { parseDate, scaffoldFolder } from '../src/scaffold/';
+import { parseDate, scaffoldFolder } from '../lib/scaffold';
 
 const [, , yyyymmdd] = process.argv;
 

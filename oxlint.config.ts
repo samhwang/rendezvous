@@ -6,5 +6,5 @@ export default defineConfig({
     typeAware: true,
     typeCheck: true,
   },
-  ignorePatterns: ['src/scaffold/template/*'],
+  ignorePatterns: ['lib/scaffold/template/*'],
 });
