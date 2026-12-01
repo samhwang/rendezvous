@@ -23,11 +23,11 @@ describe('Parse Date', () => {
 
   it('should throw error when date is not in the format yyyymmdd', () => {
     const input = '0101';
-    expect(() => parseDate(input)).toThrow();
+    expect(() => parseDate(input)).toThrow(/Invalid date format/);
   });
 
   it.each<number>([13, 0])('Should throw given invalid month %d', (input) => {
-    expect(() => parseDate(`2023${input}01`)).toThrow();
+    expect(() => parseDate(`2023${input}01`)).toThrow(/Invalid month/);
   });
 
   it.each<string>([
@@ -45,6 +45,6 @@ describe('Parse Date', () => {
     '20230931',
     '20231131',
   ])('should throw error for invalid days in a month for %s', (input) => {
-    expect(() => parseDate(input)).toThrow();
+    expect(() => parseDate(input)).toThrow(/Invalid day/);
   });
 });
