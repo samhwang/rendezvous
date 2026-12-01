@@ -27,7 +27,8 @@ describe('Parse Date', () => {
   });
 
   it.each<number>([13, 0])('Should throw given invalid month %d', (input) => {
-    expect(() => parseDate(`2023${input}01`)).toThrow(/Invalid month/);
+    const monthText = input.toString(10).padStart(2, '0');
+    expect(() => parseDate(`2023${monthText}01`)).toThrow(/Invalid month/);
   });
 
   it.each<string>([
