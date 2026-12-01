@@ -10,5 +10,4 @@ export default defineConfig({
   jsxSingleQuote: false,
   arrowParens: 'always',
   sortImports: true,
-  ignorePatterns: ['src/scaffold/template/*'],
 });
