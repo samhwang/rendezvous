@@ -5,7 +5,7 @@ const SYMBOLS = {
   INVERTED_QUESTION: '¿',
 } as const;
 
-export function fixInvertedPunc(input: string): string {
+function fixInvertedPunc(input: string): string {
   if (!input.includes(SYMBOLS.EXCLAMATION) && !input.includes(SYMBOLS.QUESTION)) {
     return input;
   }

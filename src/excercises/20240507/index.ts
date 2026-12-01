@@ -2,7 +2,7 @@ function isBlank(char?: string): char is ' ' {
   return Boolean(char) && char === ' ';
 }
 
-export function wrap(input: string, length: number): string {
+function wrap(input: string, length: number): string {
   const lines: string[] = [];
   let index = 0;
   while (index < input.length) {

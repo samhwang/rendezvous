@@ -20,7 +20,7 @@ function buildNoSeatGraph(guests: string[], noSeatTogetherPairs: [string, string
   return noSeatGraph;
 }
 
-export function canSeat(guests: string[], noSeatTogetherPairs: [string, string][]): boolean {
+function canSeat(guests: string[], noSeatTogetherPairs: [string, string][]): boolean {
   if (noSeatTogetherPairs.length === 0) {
     return true;
   }

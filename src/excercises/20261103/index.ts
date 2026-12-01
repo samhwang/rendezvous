@@ -20,7 +20,7 @@ function parseHHMMintoDate({ hour, minute }: HHMM, pastDaylightSaving: boolean =
   return date;
 }
 
-export function elapsedMinutes(input: string[]): number {
+function elapsedMinutes(input: string[]): number {
   let pastDaylightSaving = false;
   let pastHourMin = parseHour(input[0]);
 

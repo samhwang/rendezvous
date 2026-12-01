@@ -1,4 +1,4 @@
-export function solver(_input: unknown): unknown {
+function solver(_input: unknown): unknown {
   return;
 }
 

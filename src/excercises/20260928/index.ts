@@ -1,4 +1,4 @@
-export function temperatureDrop(temps: number[], drop: number): number[] {
+function temperatureDrop(temps: number[], drop: number): number[] {
   return temps.map((value, index) => {
     if (index === temps.length - 1) {
       return 0;

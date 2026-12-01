@@ -6,7 +6,7 @@ const CANCELLING_OUT_STEP_MAP: Record<Step, Step> = {
   W: 'E',
 };
 
-export function simplifyRoute(steps: Step[]): Step[] {
+function simplifyRoute(steps: Step[]): Step[] {
   const simplifiedSteps: Step[] = [];
   let i = 0;
   while (i < steps.length) {

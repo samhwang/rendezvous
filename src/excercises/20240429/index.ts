@@ -48,7 +48,7 @@ const LEFT_SHIFT_CHARS: Readonly<Record<string, string>> = {
   '/': '.',
 };
 
-export function translateRightShift(input: string): string {
+function translateRightShift(input: string): string {
   return input
     .split('')
     .map((char) => (char === ' ' ? char : LEFT_SHIFT_CHARS[char]))

@@ -3,7 +3,7 @@ const SYMBOLS = Object.freeze({
   COPY: '~',
 });
 
-export function ghostwriter(input: string): string {
+function ghostwriter(input: string): string {
   return input.split('').reduce((finalText, currentChar) => {
     if (currentChar === SYMBOLS.DELETE) {
       return finalText.slice(0, finalText.length - 1);

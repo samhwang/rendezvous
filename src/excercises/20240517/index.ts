@@ -10,7 +10,7 @@ function parseInput(input: unknown[]): number[] {
   return input as number[];
 }
 
-export function maxProduct(input: unknown[]): number {
+function maxProduct(input: unknown[]): number {
   const numbers = parseInput(input);
   const sorted = numbers.sort((a, b) => a - b);
   const length = sorted.length;

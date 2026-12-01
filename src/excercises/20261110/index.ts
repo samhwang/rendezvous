@@ -1,4 +1,4 @@
-export function comebackRound(input: number[][]): number {
+function comebackRound(input: number[][]): number {
   let comebackRoundIndex = 0;
   let currentWinner = -1;
   let maxWins = 0;
